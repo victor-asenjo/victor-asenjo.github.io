@@ -79,6 +79,27 @@ export const apps = [
     shots: [1, 2, 3, 4].map((n) => img("altitude", `shot-${n}.webp`)),
   },
   {
+    slug: "vela",
+    name: "Vela",
+    kind: "game",
+    ads: true,
+    tagline: "Read a frozen candlestick chart and call the next move before the clock runs out.",
+    description:
+      "A chart-reading game on a simulated market. Each chart freezes at a moment of decision: call Up, Down or Skip, then twelve candles drop and the setup is marked on the chart. Practice with a demo account in virtual money, a daily challenge with the same ten charts for every player, scored by the server and ranked among friends, countries and the world, one-chart challenges sent by link, and 42 lessons in five units, each with an example that worked and one that failed. Every hit rate is measured in the game's own simulator and labelled as such.",
+    facts: [
+      "Market simulator in TypeScript (regime changes, GARCH volatility, fat tails) that plants 42 chart patterns and checks each one",
+      "Server-authoritative daily challenge on Cloudflare Workers and D1: no future candle reaches a phone before its call",
+      "iOS look and feel in Flutter on Android, 12 languages with Arabic right to left",
+      "A website with every lesson and charts you can freeze and reveal, rendered by the same simulator",
+    ],
+    stack: ["Flutter", "Dart", "TypeScript", "Cloudflare Workers", "SQL"],
+    play: play("com.elpages.vela"),
+    site: "https://vela.elpagesweb.com",
+    icon: img("vela", "icon.webp"),
+    feature: img("vela", "feature.webp"),
+    shots: [1, 2, 3, 4, 5].map((n) => img("vela", `shot-${n}.webp`)),
+  },
+  {
     slug: "lunar-dustup",
     name: "Lunar Dustup",
     kind: "game",
@@ -355,7 +376,7 @@ export const skills = [
   { group: "AI", items: ["AI", "MCP"] },
   { group: "Cloud & DevOps", items: ["AWS", "Azure", "Cloudflare Workers", "Terraform", "IAM", "Docker", "CI/CD", "Oracle Cloud", "Kubernetes", "Linux"] },
   { group: "Backend & Web", items: ["Python", "Java", "FastAPI", "PostgreSQL", "SQL", "React", "GSAP", "three.js", "Telegram", "Web scraping", "SEO", "Data visualization", "Open data"] },
-  { group: "Other languages", items: ["JavaScript", "C++"] },
+  { group: "Other languages", items: ["JavaScript", "TypeScript", "C++"] },
 ];
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
