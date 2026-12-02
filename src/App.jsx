@@ -7,6 +7,7 @@ import Manifesto from "./ui/Manifesto";
 import Showcase from "./ui/Showcase";
 import Apps from "./ui/Apps";
 import Platform from "./ui/Platform";
+import Desktop from "./ui/Desktop";
 import Websites from "./ui/Websites";
 import Marquee from "./ui/Marquee";
 import Career from "./ui/Career";
@@ -91,6 +92,7 @@ export default function App() {
         <Showcase onOpenApp={openApp} />
         <Apps onOpenApp={openApp} />
         <Platform />
+        <Desktop />
         <Websites />
         <Marquee />
         <Career />

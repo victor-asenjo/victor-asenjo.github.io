@@ -7,6 +7,7 @@ import { copyEmail } from "./Contact";
 const SECTIONS = [
   ["apps", "Apps"],
   ["platform", "FCBQbot platform"],
+  ["desktop", "Keymew desktop cat"],
   ["web", "Web tools"],
   ["career", "Career"],
   ["toolkit", "Toolkit"],

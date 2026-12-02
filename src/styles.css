@@ -1523,6 +1523,24 @@ kbd {
 .pshot figcaption strong {
   color: var(--ink);
 }
+/* ---------- Desktop (Keymew) ---------- */
+.desktop .plat-head .h2 {
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+}
+.desktop-shot {
+  margin: clamp(28px, 5vw, 56px) 0;
+}
+.desktop-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.desktop-groups {
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
 .platform .pgroups {
   padding-bottom: clamp(72px, 11vw, 140px);
 }

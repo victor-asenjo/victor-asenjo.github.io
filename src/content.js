@@ -285,6 +285,45 @@ export const platform = {
   stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "CI/CD", "Telegram"],
 };
 
+export const desktop = {
+  slug: "keymew",
+  name: "Keymew",
+  headline: "Keymew: a little desktop cat that types when you do.",
+  intro:
+    "A free, open-source desktop app for Windows, macOS and Linux. Press a key and the paw a touch typist would use presses the same key on its tiny keyboard; use the mouse and it grabs its own. Leave it alone and it daydreams, then naps; press its head and it purrs. It sees key positions, never text, keeps each key only while you hold it, and has no network code at all.",
+  site: "https://victor-asenjo.github.io/keymew/",
+  repo: "https://github.com/victor-asenjo/keymew",
+  releases: "https://github.com/victor-asenjo/keymew/releases/latest",
+  image: `${import.meta.env.BASE_URL}apps/keymew/styles.webp`,
+  groups: [
+    {
+      title: "Native input",
+      items: [
+        "Own global hooks per OS in Rust: low-level hooks on Windows, a listen-only event tap on macOS, XInput2 or evdev on Linux",
+        "A pure, tested hub between the hooks and the window: auto-repeat, paw assignment, stuck-key watchdog",
+        "Password fields hide key names (UI Automation on Windows, Secure Event Input on macOS)",
+      ],
+    },
+    {
+      title: "Graphics",
+      items: [
+        "One TypeScript and SVG renderer for the app and the live web demo, drawn entirely in code",
+        "15 coats, custom coats and four art styles: soft, flat, sketch and sticker",
+        "A state machine for typing, mouse, gaze, daydreams, sleep and pats, with event-driven idle frames",
+      ],
+    },
+    {
+      title: "Privacy and shipping",
+      items: [
+        "No network code: a CI check inspects the crates compiled for every desktop target",
+        "strace network audit on Linux and a live Windows test, both with zero connections",
+        "Tauri 2 installers for Windows, macOS and Linux (x86-64 and ARM64) built by GitHub Actions",
+      ],
+    },
+  ],
+  stack: ["Rust", "Tauri", "TypeScript", "SVG", "CI/CD"],
+};
+
 export const experience = [
   {
     id: "clarivate",
