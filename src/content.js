@@ -307,8 +307,8 @@ export const desktop = {
     {
       title: "Graphics",
       items: [
-        "One TypeScript and SVG renderer for the app and the live web demo, drawn entirely in code",
-        "15 coats, custom coats and four art styles: soft, flat, sketch and sticker",
+        "One Three.js renderer for the app and the live web demo: the cat faces you, mirrors your hands and leans into its typing",
+        "15 coats, custom coats and three art styles (Minimalist, Soft and Sticker) as post-processing looks on one renderer",
         "A state machine for typing, mouse, gaze, daydreams, sleep and pats, with event-driven idle frames",
       ],
     },
@@ -321,7 +321,7 @@ export const desktop = {
       ],
     },
   ],
-  stack: ["Rust", "Tauri", "TypeScript", "SVG", "CI/CD"],
+  stack: ["Rust", "Tauri", "TypeScript", "Three.js", "CI/CD"],
 };
 
 export const experience = [
