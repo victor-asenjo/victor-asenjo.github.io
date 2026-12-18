@@ -48,6 +48,22 @@ export const apps = [
     featured: true,
   },
   {
+    slug: "glutiscan",
+    name: "Glutiscan",
+    kind: "tool",
+    ads: true,
+    tagline: "Is it gluten free? Scan any barcode or label and know, with the reasons.",
+    description:
+      "A gluten-free scanner for coeliacs. It reads the pack like an expert (the gluten-free claim, allergens, traces and every ingredient) and gives a clear verdict with every reason marked, strict by default. Labels are read on the phone in Latin, Japanese, Chinese, Korean, Cyrillic, Greek, Arabic, Hebrew, Thai and more, even offline. A private on-device assistant answers questions, changes settings and finds accredited places nearby by voice, and never rates anything safer than the facts allow. There is no account: history, lists and chats stay on the phone.",
+    facts: ["Label reading in 11 writing systems, offline", "On-device AI assistant with a deterministic safety floor", "Accredited places map, travel guide and a visual explainer"],
+    stack: ["Flutter", "Dart", "AI", "OCR", "Cloudflare"],
+    play: play("com.elpages.glutiscan"),
+    site: "https://glutiscan.elpagesweb.com",
+    icon: img("glutiscan", "icon.webp"),
+    feature: img("glutiscan", "feature.webp"),
+    shots: [1, 2, 3, 4].map((n) => img("glutiscan", `shot-${n}.webp`)),
+  },
+  {
     slug: "sushin",
     name: "Sushin",
     kind: "tool",
