@@ -63,6 +63,7 @@ export default function Hero({ onOpenApp, ready }) {
   const titleScale = useTransform(sp, [0, 1], [1, 0.9]);
 
   const onMove = (e) => {
+    if (!cinematic || e.pointerType === "touch") return;
     const r = visual.current.getBoundingClientRect();
     mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
     my.set(((e.clientY - r.top) / r.height - 0.5) * 2);

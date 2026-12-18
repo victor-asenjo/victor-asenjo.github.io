@@ -14,8 +14,13 @@ const SECTIONS = [
 
 export default function Nav({ theme, onToggleTheme, onSearch }) {
   const [active, setActive] = useState("");
+  const [isMac, setIsMac] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+  }, []);
 
   // Highlights the link for the section in view. Gives the reader a "you are here" signal.
   useEffect(() => {
@@ -29,8 +34,6 @@ export default function Nav({ theme, onToggleTheme, onSearch }) {
     });
     return () => io.disconnect();
   }, []);
-
-  const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
     <header className="nav">

@@ -6,7 +6,7 @@
    Loaded on demand (dynamic import), so none of this weighs on the first paint. */
 import ART from "./art.js";
 
-const GOLD = "#FFC000";
+const GOLD = "#FFD966";
 const P_LIFE = 2.2;
 const P_FADE = 0.9;
 

@@ -1,5 +1,5 @@
 /* Portfolio styles. One accent (deep teal: the complement of skin tones, so the portrait pops; between the elPagès
-   green and the web tools' data blues), neutrals tinted toward that teal, and the elPagès gold for play only: it owns
+   green and the web tools' data blues), neutrals tinted toward that teal, and the elPagès yellow for play only: it owns
    the Apps section (a deep-teal world where the goose, the chick and the rubber duck live) and the "laugh" marker.
    Geist + Geist Mono.
    Shape rule: surfaces (cards, dialogs) are 20px, anything you press (buttons, chips, tags) is a pill,
@@ -16,8 +16,8 @@
   --line: rgba(14, 40, 35, 0.11);
   --line-strong: rgba(14, 40, 35, 0.22);
   --accent: #0f6f6a;   /* 5.5:1 on --bg, 5.1:1 on --bg-alt, white on it 6.0:1 */
-  --gold: #ffc000;     /* the elPagès logo; on dark surfaces only, or as a marker under dark text */
-  --gold-mark: rgba(255, 192, 0, 0.42);
+  --gold: #FFD966;   /* the elPagès logo; on dark surfaces only, or as a marker under dark text */
+  --gold-mark: rgba(255, 217, 102, 0.42);
   --accent-ink: #ffffff;
   --accent-soft: rgba(15, 111, 106, 0.1);
   --shadow: 0 1px 2px rgba(18, 18, 30, 0.05), 0 12px 32px -12px rgba(18, 18, 40, 0.16);
@@ -39,7 +39,7 @@
   --ink: #eef4f2;
   --ink-2: #b3c0bc;
   --ink-3: #8c9a96;   /* 6.2:1 on --bg-alt */
-  --gold-mark: rgba(255, 192, 0, 0.3);
+  --gold-mark: rgba(255, 217, 102, 0.3);
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.2);
   --accent: #3fd6c3;   /* 10.8:1 on --bg; --accent-ink on it 9.4:1 */
@@ -1068,8 +1068,37 @@ kbd {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1023px) {
+  :root {
+    --nav-h: 104px;
+  }
+  .nav {
+    height: auto;
+  }
+  .nav-inner {
+    height: auto;
+    min-height: var(--nav-h);
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
   .nav-links {
+    display: flex;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    gap: 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
     display: none;
+  }
+  .nav-links a {
+    flex: none;
+    padding: 6px 12px;
+    white-space: nowrap;
   }
   .app-cell {
     grid-column: span 3;
@@ -1778,33 +1807,33 @@ html.intro body::after { content: ""; position: fixed; inset: 0; z-index: 89; ba
 :root[data-theme="dark"] .theme-btn .ico-moon { display: none; }
 
 /* ---------- The elPagès world: the Apps section ----------
-   A deep version of the apps' loading-screen teal with the logo gold as its action colour. Tokens are remapped here,
-   so every card, chip and tag inside follows. Contrast: ink 15:1, ink-3 7.7:1, gold 10:1 on --bg; dark text on gold 10.5:1. */
+   Uses the app's forest-green brand with the logo yellow as its action colour. Tokens are remapped here,
+   so every card, chip and tag inside follows. */
 .farm-world {
-  --bg: #04231f;
-  --bg-alt: #062b26;
-  --surface: #0b322c;
-  --surface-2: #103a33;
+  --bg: #112D26;
+  --bg-alt: #17382f;
+  --surface: #1c4035;
+  --surface-2: #244b3d;
   --ink: #f1f6f4;
   --ink-2: #bfd3cd;
   --ink-3: #9db6af;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.24);
-  --accent: #ffc000;
+  --accent: #FFD966;
   --accent-ink: #231a00;
-  --accent-soft: rgba(255, 192, 0, 0.15);
+  --accent-soft: rgba(255, 217, 102, 0.15);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -14px rgba(0, 0, 0, 0.55);
   position: relative;
   color: var(--ink);
   background:
-    radial-gradient(90% 60% at 88% 0%, rgba(0, 105, 92, 0.55), transparent 70%),
-    radial-gradient(70% 50% at 0% 100%, rgba(255, 192, 0, 0.07), transparent 70%),
+    radial-gradient(90% 60% at 88% 0%, rgba(31, 70, 55, 0.55), transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, rgba(255, 217, 102, 0.07), transparent 70%),
     var(--bg);
 }
 :root[data-theme="dark"] .farm-world {
-  --bg: #031b18;
-  --surface: #092b26;
-  --surface-2: #0d332d;
+  --bg: #0b1d18;
+  --surface: #122a22;
+  --surface-2: #18342a;
 }
 .studio {
   display: flex;

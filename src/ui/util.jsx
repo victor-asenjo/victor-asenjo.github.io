@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 const EASE = [0.16, 1, 0.3, 1];
 
 // Entry on scroll. Motivated: sections arrive in reading order so the eye is led down the page.
-export function Reveal({ children, delay = 0, y = 24, as = "div", className, ...rest }) {
+export function Reveal({ children, delay = 0, y = 16, as = "div", className, ...rest }) {
   const Tag = motion[as];
   return (
     <Tag
@@ -12,7 +12,7 @@ export function Reveal({ children, delay = 0, y = 24, as = "div", className, ...
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
       {...rest}
     >
       {children}
@@ -31,6 +31,7 @@ export function Magnetic({ children, strength = 0.28, className, as = "a", ...re
   const Tag = motion[as];
 
   const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
     const r = ref.current.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * strength);
     y.set((e.clientY - (r.top + r.height / 2)) * strength);
@@ -80,12 +81,12 @@ export function RevealText({ text, as = "h2", className, delay = 0 }) {
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.6 }}
-      transition={{ staggerChildren: 0.055, delayChildren: delay }}
+      transition={{ staggerChildren: 0.04, delayChildren: delay }}
     >
       {text.split(" ").map((w, i) => (
         <React.Fragment key={i}>
           <span className="rw" aria-hidden="true">
-            <motion.span className="rw-in" variants={{ hidden: { y: "115%" }, shown: { y: "0%" } }} transition={{ duration: 0.85, ease: EASE }}>
+            <motion.span className="rw-in" variants={{ hidden: { y: "115%" }, shown: { y: "0%" } }} transition={{ duration: 0.7, ease: EASE }}>
               {w}
             </motion.span>
           </span>{" "}

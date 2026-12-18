@@ -13,7 +13,7 @@ npm run build    # output in dist/
 
 - Copy and data: `src/content.js` (apps, platform, experience, skills). Add an app there and it shows up in the grid, the command palette and the skill explorer.
 - App images live in `public/apps/<slug>/` (icon, optional feature graphic, screenshots as WebP).
-- Interactions: command palette (Ctrl/Cmd+K), app filter and detail dialog, skill explorer, expandable career timeline, light/dark theme.
+- Interactions: command palette (Ctrl/Cmd+K), scrollable section navigation on narrow screens, app filter and detail dialog, skill explorer, expandable career timeline, light/dark theme.
 
 ## CV
 
