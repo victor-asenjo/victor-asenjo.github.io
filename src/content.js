@@ -78,7 +78,7 @@ export const apps = [
     ],
     stack: ["Flutter", "Dart", "On-device AI"],
     play: play("com.elpages.glutiscan"),
-    site: "https://glutiscan.elpagesweb.com",
+    site: "https://glutiscan.app",
     icon: img("glutiscan", "icon.webp"),
     feature: img("glutiscan", "feature.webp"),
     shots: [1, 2, 3, 4, 5, 6].map((n) => img("glutiscan", `shot-${n}.webp`)),
