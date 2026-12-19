@@ -67,7 +67,6 @@ export const apps = [
     slug: "glutiscan",
     name: "Glutiscan",
     kind: "tool",
-    status: "coming-soon",
     ads: true,
     tagline: "Scan a barcode or label and understand the gluten verdict.",
     description:
@@ -75,9 +74,10 @@ export const apps = [
     facts: [
       "Label scanning, guides and the assistant work offline",
       "No account; scan history stays on your phone",
-      "Coming soon to Google Play",
+      "Available on Google Play",
     ],
     stack: ["Flutter", "Dart", "On-device AI"],
+    play: play("com.elpages.glutiscan"),
     site: "https://glutiscan.elpagesweb.com",
     icon: img("glutiscan", "icon.webp"),
     feature: img("glutiscan", "feature.webp"),
