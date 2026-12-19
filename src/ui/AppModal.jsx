@@ -90,12 +90,14 @@ export default function AppModal({ app, onClose }) {
             </div>
 
             <div className="dialog-cta">
-              <a className="btn btn-primary" href={app.play} target="_blank" rel="noreferrer">
-                <GooglePlayLogo size={18} weight="fill" /> Get it on Google Play
-              </a>
+              {app.play && (
+                <a className="btn btn-primary" href={app.play} target="_blank" rel="noreferrer">
+                  <GooglePlayLogo size={18} weight="fill" /> Get it on Google Play
+                </a>
+              )}
               {app.site && (
-                <a className="btn btn-ghost" href={app.site} target="_blank" rel="noreferrer">
-                  <Globe size={18} weight="bold" /> Website
+                <a className={`btn ${app.play ? "btn-ghost" : "btn-primary"}`} href={app.site} target="_blank" rel="noreferrer">
+                  <Globe size={18} weight="bold" /> {app.play ? "Website" : "Visit website"}
                 </a>
               )}
             </div>

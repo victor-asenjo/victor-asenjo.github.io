@@ -537,6 +537,13 @@ kbd {
   align-items: center;
   justify-content: space-between;
 }
+.app-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .app-icon {
   border-radius: 22%;
   object-fit: cover;

@@ -86,7 +86,7 @@ export default function Hero({ onOpenApp, ready }) {
               <span className="hero-title-2">Asenjo</span>
             </motion.h1>
             <p className="hero-sub hero-in" style={{ "--d": "120ms" }}>
-              Lead engineer at Clarivate, professor at UPC, and the developer behind {appCountWord} apps on Google Play and {websiteCountWord} web tools.
+              Lead engineer at Clarivate, professor at UPC, and the developer behind {appCountWord} apps and {websiteCountWord} web tools.
             </p>
             <div className="hero-cta hero-in" style={{ "--d": "220ms" }}>
               <Magnetic href="#apps" className="btn btn-primary">

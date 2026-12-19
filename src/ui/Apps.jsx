@@ -10,9 +10,9 @@ const FILTERS = [
   { id: "tool", label: "Tools" },
 ];
 
-// Bento spans on a 6-column grid. Rows: 3+3, 2+2+2, 2+2+2, 3+3. Only used while filter is "all".
+// Bento spans on a 6-column grid. Rows: 3+3, then three 2+2+2 rows. Only used while filter is "all".
 // Every row must add up to 6; an app missing here falls back to 2.
-const SPAN = { impostor: 3, skein: 3, sushin: 2, altitude: 2, vela: 2, "lunar-dustup": 2, "ball-roundup": 2, alertas: 2, rarito: 3, lamp: 3 };
+const SPAN = { impostor: 3, skein: 3, sushin: 2, glutiscan: 2, altitude: 2, vela: 2, "lunar-dustup": 2, "ball-roundup": 2, alertas: 2, rarito: 2, lamp: 2 };
 
 function Icon({ app, size = 56 }) {
   if (app.icon) {
@@ -65,7 +65,10 @@ function Card({ app, span, onOpen }) {
         <div className="app-body">
           <div className="app-head">
             <Icon app={app} />
-            <span className="tag">{app.kind === "game" ? "Game" : "Tool"}</span>
+            <div className="app-badges">
+              <span className="tag">{app.kind === "game" ? "Game" : "Tool"}</span>
+              {app.status === "coming-soon" && <span className="tag">Coming soon</span>}
+            </div>
           </div>
           <h3 className="app-name">{app.name}</h3>
           <p className="app-tagline">{app.tagline}</p>
@@ -123,7 +126,7 @@ export default function Apps({ onOpenApp }) {
       <div className="wrap">
         <Reveal className="section-head">
           <RevealText className="h2" text="Every app, one grid" />
-          <p className="lede">Filter by type, then open any card for screenshots, details and the Google Play link.</p>
+          <p className="lede">Filter by type, then open a card for screenshots, details and its store or website link.</p>
           <p className="studio">
             <img src="/brand/elpages-mark.svg" alt="" width="32" height="32" />
             <span>

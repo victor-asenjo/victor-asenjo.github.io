@@ -64,6 +64,26 @@ export const apps = [
     shots: [1, 2, 3, 4].map((n) => img("sushin", `shot-${n}.webp`)),
   },
   {
+    slug: "glutiscan",
+    name: "Glutiscan",
+    kind: "tool",
+    status: "coming-soon",
+    ads: true,
+    tagline: "Scan a barcode or label and understand the gluten verdict.",
+    description:
+      "Scan a barcode or point the camera at ingredients in many languages. Glutiscan explains whether a product is gluten free, may contain gluten or contains gluten, and shows why. A travel guide and private on-device assistant help away from home. Guidance, not a guarantee: always check the package.",
+    facts: [
+      "Label scanning, guides and the assistant work offline",
+      "No account; scan history stays on your phone",
+      "Coming soon to Google Play",
+    ],
+    stack: ["Flutter", "Dart", "On-device AI"],
+    site: "https://glutiscan.elpagesweb.com",
+    icon: img("glutiscan", "icon.webp"),
+    feature: img("glutiscan", "feature.webp"),
+    shots: [1, 2, 3, 4, 5, 6].map((n) => img("glutiscan", `shot-${n}.webp`)),
+  },
+  {
     slug: "altitude",
     name: "Altitude",
     kind: "game",
@@ -420,7 +440,7 @@ export const skills = [
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
 
-// "nine": the number of apps listed above, spelled out. Used by the hero and the showcase headings.
+// The app count is spelled out for the hero and showcase headings.
 export const appCountWord = NUMBER_WORDS[apps.length] ?? String(apps.length);
 export const appCountTitle = appCountWord.charAt(0).toUpperCase() + appCountWord.slice(1);
 export const websiteCountWord = NUMBER_WORDS[websites.length] ?? String(websites.length);

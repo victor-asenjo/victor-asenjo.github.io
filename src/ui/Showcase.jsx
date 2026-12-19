@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, GooglePlayLogo } from "@phosphor-icons/react";
+import { ArrowUpRight, Globe, GooglePlayLogo } from "@phosphor-icons/react";
 import { apps, appCountTitle, links } from "../content";
 import { RevealText, useCinematic } from "./util";
 
-const FEATURED = ["impostor", "skein", "sushin", "altitude"].map((s) => apps.find((a) => a.slug === s));
+const FEATURED = ["impostor", "skein", "sushin", "altitude", "glutiscan"].map((s) => apps.find((a) => a.slug === s));
 
 // One full-screen panel per app. `t` runs from -1 (entering) through 0 (centered) to 1 (leaving).
 function Panel({ app, t, onOpen }) {
@@ -33,9 +33,15 @@ function Panel({ app, t, onOpen }) {
           <button className="btn btn-primary" onClick={() => onOpen(app.slug)}>
             Details <ArrowUpRight size={18} weight="bold" />
           </button>
-          <a className="btn btn-ghost" href={app.play} target="_blank" rel="noreferrer">
-            <GooglePlayLogo size={18} weight="fill" /> Google Play
-          </a>
+          {app.play ? (
+            <a className="btn btn-ghost" href={app.play} target="_blank" rel="noreferrer">
+              <GooglePlayLogo size={18} weight="fill" /> Google Play
+            </a>
+          ) : app.site ? (
+            <a className="btn btn-ghost" href={app.site} target="_blank" rel="noreferrer">
+              <Globe size={18} weight="bold" /> Website
+            </a>
+          ) : null}
         </div>
       </div>
 
@@ -52,8 +58,8 @@ function Intro() {
   return (
     <div className="panel panel-intro">
       <div className="panel-copy">
-        <RevealText as="h2" className="h1" text={`${appCountTitle} apps on Google Play`} />
-        <p className="lede">Games for groups and tools for daily life, built with Flutter and shipped under the #elPagès name.</p>
+        <RevealText as="h2" className="h1" text={`${appCountTitle} apps by elPagès`} />
+        <p className="lede">Games and tools for daily life, built with Flutter under the #elPagès name.</p>
         <a className="link-arrow link-left" href={links.playStoreDev} target="_blank" rel="noreferrer">
           Developer page <ArrowUpRight size={16} weight="bold" />
         </a>
@@ -113,8 +119,8 @@ function Swipe({ onOpen }) {
   return (
     <section id="apps" className="showcase-swipe">
       <div className="wrap swipe-head">
-        <RevealText as="h2" className="h2" text={`${appCountTitle} apps on Google Play`} />
-        <p className="lede">Games for groups and tools for daily life, built with Flutter.</p>
+        <RevealText as="h2" className="h2" text={`${appCountTitle} apps by elPagès`} />
+        <p className="lede">Games and tools for daily life, built with Flutter.</p>
       </div>
       <div className="swipe-track">
         {FEATURED.map((a) => (
