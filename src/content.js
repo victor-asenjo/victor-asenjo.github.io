@@ -29,7 +29,6 @@ export const apps = [
     icon: img("impostor", "icon.webp"),
     shots: [1, 2, 3, 4].map((n) => img("impostor", `shot-${n}.webp`)),
     fan: true,
-    featured: true,
   },
   {
     slug: "skein",
@@ -81,6 +80,7 @@ export const apps = [
     site: "https://glutiscan.app",
     icon: img("glutiscan", "icon.webp"),
     feature: img("glutiscan", "feature.webp"),
+    featured: true,
     shots: [1, 2, 3, 4, 5, 6].map((n) => img("glutiscan", `shot-${n}.webp`)),
   },
   {
@@ -397,9 +397,6 @@ export const experience = [
   },
 ];
 
-export const manifesto =
-  "I build software where AI, cloud and people meet. Drug discovery tooling at work, a classroom of future engineers at UPC, and games that make a whole table laugh.";
-export const manifestoAccent = ["AI,", "cloud", "people", "laugh."];
 
 export const marqueeWords = ["Flutter", "Python", "AWS", "Terraform", "MCP", "Azure", "Java", "React", "SQL", "Docker", "Dart", "Firebase"];
 
@@ -437,10 +434,3 @@ export const skills = [
   { group: "Backend & Web", items: ["Python", "Java", "FastAPI", "PostgreSQL", "SQL", "React", "GSAP", "three.js", "Telegram", "Web scraping", "SEO", "Data visualization", "Open data"] },
   { group: "Other languages", items: ["JavaScript", "TypeScript", "C++"] },
 ];
-
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
-
-// The app count is spelled out for the hero and showcase headings.
-export const appCountWord = NUMBER_WORDS[apps.length] ?? String(apps.length);
-export const appCountTitle = appCountWord.charAt(0).toUpperCase() + appCountWord.slice(1);
-export const websiteCountWord = NUMBER_WORDS[websites.length] ?? String(websites.length);

@@ -13,7 +13,7 @@ npm run build    # output in dist/
 
 - Copy and data: `src/content.js` (apps, platform, experience, skills). Add an app there and it shows up in the grid, the command palette and the skill explorer.
 - App images live in `public/apps/<slug>/` (icon, optional feature graphic, screenshots as WebP).
-- Interactions: command palette (Ctrl/Cmd+K), scrollable section navigation on narrow screens, app filter and detail dialog, skill explorer, expandable career timeline, light/dark theme.
+- Interactions: command palette (Ctrl/Cmd+K), project navigation, app filter and detail dialog, skill explorer, expandable career timeline, light/dark theme. Set `featured: true` on an app with two screenshots to include it in Selected work.
 
 ## CV
 
@@ -21,7 +21,7 @@ The CV is LaTeX: edit `cv/cv.tex` (style in `cv/resume.cls`). To rebuild it loca
 
 ## Scroll choreography
 
-Everything is driven by Motion's `useScroll` (no scroll listeners): pinned hero that explodes outward, word-by-word manifesto, pinned horizontal app showcase, sticky-stack platform story, one velocity-reactive marquee. Pinning is skipped below 900px and for `prefers-reduced-motion`, where the same content renders as a normal flow (swipeable app strip, stacked screenshots).
+The responsive landscape uses Motion's `useScroll` for subtle parallax. The introduction and selected projects stay in normal document flow. Reduced motion disables parallax and the platform screenshot stack, which also switches to a static layout on narrow screens.
 
 ## CI/CD
 

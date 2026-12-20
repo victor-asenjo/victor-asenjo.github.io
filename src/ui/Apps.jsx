@@ -125,16 +125,16 @@ export default function Apps({ onOpenApp }) {
     <section id="all-apps" className="section farm-world" ref={sectionRef}>
       <div className="wrap">
         <Reveal className="section-head">
-          <RevealText className="h2" text="Every app, one grid" />
-          <p className="lede">Filter by type, then open a card for screenshots, details and its store or website link.</p>
+          <RevealText className="h2" text="App library" />
           <p className="studio">
             <img src="/brand/elpages-mark.svg" alt="" width="32" height="32" />
             <span>
-              Published on Google Play as{" "}
+              I publish my apps through{" "}
               <a href={links.playStoreDev} target="_blank" rel="noreferrer">
                 elPagès
               </a>
-              , my small independent studio in Barcelona. The goose, the chick and the rubber duck wandering around here come from its apps.
+              , my independent studio in Barcelona. I make everyday tools and games that make a whole table{" "}
+              <button type="button" className="mf-laugh" onClick={() => import("../farm/farm.js").then((m) => m.parade())}>laugh.</button>
             </span>
           </p>
         </Reveal>

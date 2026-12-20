@@ -53,8 +53,8 @@ export default function Career() {
     <section id="career" className="section">
       <div className="wrap career-grid">
         <Reveal className="career-intro">
-          <RevealText className="h2" text="Career" />
-          <p className="lede">From data pipelines to enterprise Java to AI for life sciences, with a classroom along the way.</p>
+          <RevealText className="h2" text="Experience" />
+          <p className="lede">At Clarivate I build AI tools for drug discovery. At UPC I teach the next generation of software engineers.</p>
         </Reveal>
 
         <div className="career-main">

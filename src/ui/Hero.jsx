@@ -1,117 +1,55 @@
-import React, { useRef } from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowDown, DownloadSimple } from "@phosphor-icons/react";
-import { apps, appCountWord, websiteCountWord, links } from "../content";
-import { Magnetic, useCinematic } from "./util";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowDown, DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
+import { links } from "../content";
 
-const EASE = [0.16, 1, 0.3, 1];
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit",
+});
 
-// Each icon floats at its own depth (pointer parallax) and flies outward along (dx, dy) as you scroll.
-const ORBIT = [
-  { slug: "impostor", top: "6%", left: "4%", depth: 26, size: 72, dx: -260, dy: -140 },
-  { slug: "skein", top: "14%", left: "78%", depth: 40, size: 64, dx: 280, dy: -160 },
-  { slug: "sushin", top: "46%", left: "-3%", depth: 54, size: 60, dx: -340, dy: 20 },
-  { slug: "altitude", top: "58%", left: "86%", depth: 30, size: 68, dx: 340, dy: 60 },
-  { slug: "alertas", top: "84%", left: "14%", depth: 44, size: 58, dx: -220, dy: 220 },
-  { slug: "rarito", top: "88%", left: "72%", depth: 22, size: 56, dx: 240, dy: 240 },
-];
-
-function OrbitIcon({ app, spec, px, py, sp, onOpen, i, ready }) {
-  const x = useTransform([px, sp], ([p, s]) => p * spec.depth + s * spec.dx);
-  const y = useTransform([py, sp], ([p, s]) => p * spec.depth + s * spec.dy);
-  const rotate = useTransform(sp, [0, 1], [0, i % 2 ? 24 : -24]);
-  const opacity = useTransform(sp, [0, 0.75], [1, 0]);
+function Location() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const tick = () => setTime(clock.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 10000);
+    return () => clearInterval(timer);
+  }, []);
   return (
-    <motion.button
-      type="button"
-      className="orbit"
-      style={{ top: spec.top, left: spec.left, width: spec.size, height: spec.size, x, y, rotate, opacity }}
-      initial={{ scale: 0.5 }}
-      animate={ready ? { scale: 1 } : undefined}
-      transition={{ duration: 0.7, delay: 0.35 + i * 0.07, ease: EASE }}
-      whileHover={{ scale: 1.14 }}
-      whileTap={{ scale: 0.94 }}
-      onClick={() => onOpen(app.slug)}
-      aria-label={`Open ${app.name}`}
-      title={app.name}
-    >
-      <img src={app.icon} alt="" width={spec.size} height={spec.size} loading="eager" draggable="false" />
-    </motion.button>
+    <div className="location">
+      <img src="/portrait.webp" alt="Víctor Asenjo" width="44" height="44" />
+      Barcelona, Spain <time>{time}</time>
+    </div>
   );
 }
 
-export default function Hero({ onOpenApp, ready }) {
-  const cinematic = useCinematic();
-  const track = useRef(null);
-  const visual = useRef(null);
-
-  // Scroll progress through the pinned hero. Flat 0 when pinning is off.
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const sp = useTransform(scrollYProgress, (v) => (cinematic ? v : 0));
-
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const px = useSpring(mx, { stiffness: 90, damping: 16 });
-  const py = useSpring(my, { stiffness: 90, damping: 16 });
-
-  const portraitX = useTransform(px, (v) => v * -10);
-  const portraitY = useTransform(py, (v) => v * -8);
-  const portraitScale = useTransform(sp, [0, 1], [1, 1.28]);
-  const discScale = useTransform(sp, [0, 1], [1, 1.9]);
-  const copyY = useTransform(sp, [0, 1], [0, -140]);
-  const copyOpacity = useTransform(sp, [0.15, 0.7], [1, 0]);
-  const titleScale = useTransform(sp, [0, 1], [1, 0.9]);
-
-  const onMove = (e) => {
-    if (!cinematic || e.pointerType === "touch") return;
-    const r = visual.current.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-  const onLeave = () => {
-    mx.set(0);
-    my.set(0);
-  };
-
-  const bySlug = Object.fromEntries(apps.map((a) => [a.slug, a]));
-
+export default function Hero() {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   return (
-    <section id="top" className="hero-track" ref={track}>
-      <div className="hero-stick">
-        <div className="wrap hero-grid">
-          <motion.div className="hero-copy" style={{ y: copyY, opacity: copyOpacity }}>
-            <motion.h1 className="hero-title hero-in" style={{ scale: titleScale, transformOrigin: "left center" }}>
-              Víctor
-              <br />
-              <span className="hero-title-2">Asenjo</span>
-            </motion.h1>
-            <p className="hero-sub hero-in" style={{ "--d": "120ms" }}>
-              Lead engineer at Clarivate, professor at UPC, and the developer behind {appCountWord} apps and {websiteCountWord} web tools.
-            </p>
-            <div className="hero-cta hero-in" style={{ "--d": "220ms" }}>
-              <Magnetic href="#apps" className="btn btn-primary">
-                View apps <ArrowDown size={18} weight="bold" />
-              </Magnetic>
-              <Magnetic href={`${import.meta.env.BASE_URL}${links.cv}`} className="btn btn-ghost" download>
-                Download CV <DownloadSimple size={18} weight="bold" />
-              </Magnetic>
-            </div>
-          </motion.div>
-
-          <div className="hero-visual" ref={visual} onPointerMove={onMove} onPointerLeave={onLeave}>
-            <motion.div className="hero-disc" style={{ scale: discScale }} aria-hidden="true" />
-            <motion.img
-              className="hero-portrait hero-in"
-              src={`${import.meta.env.BASE_URL}portrait.webp`}
-              alt="Portrait of Víctor Asenjo"
-              width="560"
-              height="560"
-              fetchpriority="high"
-              style={{ "--d": "100ms", x: portraitX, y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
-            />
-            {ORBIT.map((spec, i) => (
-              <OrbitIcon key={spec.slug} app={bySlug[spec.slug]} spec={spec} px={px} py={py} sp={sp} onOpen={onOpenApp} i={i} ready={ready} />
-            ))}
+    <section id="top" className="horizon" ref={ref}>
+      <motion.picture aria-hidden="true" style={{ y: reduced ? 0 : y }}>
+        <source media="(aspect-ratio < 1/1)" srcSet="/horizon-portrait.webp" />
+        <img src="/horizon.webp" alt="" fetchpriority="high" />
+      </motion.picture>
+      <div className="wrap horizon-inner">
+        <div className="intro-copy">
+          <Location />
+          <h1>Víctor Asenjo</h1>
+          <p>Lead Software Engineer at Clarivate.<br />Professor at UPC. Independent app developer.</p>
+          <div className="intro-actions">
+            <a href="#apps" className="btn btn-primary">View work <ArrowDown size={17} weight="bold" /></a>
+            <a href={`/${links.cv}`} download className="btn">Download CV <DownloadSimple size={17} weight="bold" /></a>
+          </div>
+        </div>
+        <div className="horizon-foot">
+          <a href="#apps"><ArrowDown size={18} /> Scroll to explore</a>
+          <div>
+            <a href={links.github} aria-label="GitHub"><GithubLogo size={23} /></a>
+            <a href={links.linkedin} aria-label="LinkedIn"><LinkedinLogo size={23} /></a>
+            <a href={`mailto:${links.email}`} aria-label="Email Víctor"><EnvelopeSimple size={23} /></a>
           </div>
         </div>
       </div>

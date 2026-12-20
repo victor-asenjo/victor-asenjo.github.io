@@ -5,7 +5,8 @@ import { apps, links, websites } from "../content";
 import { copyEmail } from "./Contact";
 
 const SECTIONS = [
-  ["apps", "Apps"],
+  ["apps", "Selected work"],
+  ["all-apps", "App library"],
   ["platform", "FCBQbot platform"],
   ["desktop", "Keymew desktop cat"],
   ["web", "Web tools"],

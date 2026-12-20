@@ -1,34 +1,28 @@
 import React, { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
-import { MagnifyingGlass, Moon, Sun } from "@phosphor-icons/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { ArrowUpRight, MagnifyingGlass, Moon, Sun } from "@phosphor-icons/react";
 
 const SECTIONS = [
-  { id: "apps", label: "Apps" },
-  { id: "platform", label: "Platform" },
-  { id: "desktop", label: "Desktop" },
-  { id: "web", label: "Web" },
-  { id: "career", label: "Career" },
+  { id: "apps", label: "Work" },
+  { id: "career", label: "Experience" },
   { id: "toolkit", label: "Toolkit" },
-  { id: "contact", label: "Contact" },
 ];
 
 export default function Nav({ theme, onToggleTheme, onSearch }) {
   const [active, setActive] = useState("");
-  const [isMac, setIsMac] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
-
-  useEffect(() => {
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
-  }, []);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
   // Highlights the link for the section in view. Gives the reader a "you are here" signal.
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) setActive(e.target.id);
+      }),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    SECTIONS.forEach(({ id }) => {
+    ["top", ...SECTIONS.map(({ id }) => id), "contact"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -36,11 +30,12 @@ export default function Nav({ theme, onToggleTheme, onSearch }) {
   }, []);
 
   return (
-    <header className="nav">
-      <motion.div className="nav-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <div className="nav-inner">
+    <header className={`nav${scrolled ? " scrolled" : ""}`}>
+      <div className="wrap nav-inner">
         <a href="#top" className="brand" aria-label="Víctor Asenjo, back to top">
-          Víctor<span className="brand-dot">.</span>
+          <svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor" aria-hidden="true">
+            <path d="M0 3h7l7 17L21 3h7L17 29h-6zM20 29 31 3h6l11 26h-7l-7-17-7 17z"/>
+          </svg>
         </a>
         <nav className="nav-links" aria-label="Sections">
           {SECTIONS.map((s) => (
@@ -50,11 +45,10 @@ export default function Nav({ theme, onToggleTheme, onSearch }) {
           ))}
         </nav>
         <div className="nav-actions">
-          <button className="chip chip-search" onClick={onSearch} aria-label="Open command palette">
-            <MagnifyingGlass size={16} weight="bold" />
-            <span className="chip-search-text">Search</span>
-            <kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
+          <button className="icon-btn" onClick={onSearch} aria-label="Open command palette" title="Search (Ctrl or Cmd + K)">
+            <MagnifyingGlass size={19} weight="bold" />
           </button>
+          <a className="nav-contact" href="#contact">Contact <ArrowUpRight size={15} weight="bold" /></a>
           <button className="icon-btn theme-btn" onClick={onToggleTheme} aria-label="Switch between light and dark theme">
             <Sun size={18} weight="bold" className="ico-sun" aria-hidden="true" />
             <Moon size={18} weight="bold" className="ico-moon" aria-hidden="true" />
