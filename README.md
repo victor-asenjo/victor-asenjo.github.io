@@ -14,6 +14,7 @@ npm run build    # output in dist/
 ```
 
 - Copy and data: `src/content.js` (apps, platform, experience, skills). Add an app there and it shows up in the grid, the command palette and the skill explorer.
+- When the current role changes, update the experience timeline, hero and career copy, the metadata and fallback in `index.html`, the social preview (`public/og.jpg`), and the CV together.
 - App images live in `public/apps/<slug>/` (icon, optional feature graphic, screenshots as WebP).
 - The hero uses one orientation-specific WebP (1920×1080 landscape or 1080×2000 portrait) and a 144px avatar. Keep the preload queries in `index.html` aligned with `Hero.jsx`. App card artwork loads within 600px of the viewport; opening a dialog loads its full screenshot gallery.
 - Interactions: command palette (Ctrl/Cmd+K), project navigation, app filter and detail dialog, skill explorer, expandable career timeline, light/dark theme. Set `featured: true` on an app with two screenshots to include it in Selected work.

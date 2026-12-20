@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CaretDown } from "@phosphor-icons/react";
-import { beyond, certifications, education, experience } from "../content";
+import { beyond, certifications, education, experience, links } from "../content";
 import { Reveal, RevealText } from "./util";
 
 function Row({ item, open, onToggle }) {
@@ -54,7 +54,7 @@ export default function Career() {
       <div className="wrap career-grid">
         <Reveal className="career-intro">
           <RevealText className="h2" text="Experience" />
-          <p className="lede">At Clarivate I build AI tools for drug discovery. At UPC I teach the next generation of software engineers.</p>
+          <p className="lede">At <a href={links.insira}>Insira</a> I build AI tools for drug discovery. At UPC I teach the next generation of software engineers.</p>
         </Reveal>
 
         <div className="career-main">

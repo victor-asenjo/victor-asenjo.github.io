@@ -40,7 +40,7 @@ export default function Hero() {
             Barcelona, Spain <time>{now && clock.format(now)}</time>
           </div>
           <h1>Víctor Asenjo</h1>
-          <p>Lead Software Engineer at Clarivate.<br />Professor at UPC. Independent app developer.</p>
+          <p>Lead Software Engineer at Insira.<br />Professor at UPC. Independent app developer.</p>
           <div className="intro-actions">
             <a href="#apps" className="btn btn-primary">View work <ArrowDown size={17} weight="bold" /></a>
             <a href={`/${links.cv}`} download className="btn">Download CV <DownloadSimple size={17} weight="bold" /></a>

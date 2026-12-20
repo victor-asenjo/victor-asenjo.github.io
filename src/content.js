@@ -5,6 +5,7 @@ export const links = {
   github: "https://github.com/victor-asenjo",
   linkedin: "https://www.linkedin.com/in/victorasenjo/",
   email: "victorasenj@gmail.com",
+  insira: "https://insiraglobal.com/",
   appsHub: "https://elpages.web.app",
   playStoreDev: "https://play.google.com/store/apps/dev?id=7628959347884936338",
   cv: "VictorAsenjoCarvajalCV.pdf",
@@ -346,15 +347,25 @@ export const desktop = {
 
 export const experience = [
   {
+    id: "insira",
+    role: "Lead Software Engineer",
+    company: "Insira",
+    team: "AI Innovation, Life Sciences & Healthcare",
+    period: "Oct 2026 - Present",
+    current: true,
+    description:
+      "I continued in the same role after Altaris acquired Clarivate's Life Sciences & Healthcare business in October 2026 and the business launched as Insira. I lead engineering for AI tools that support drug discovery, develop Model Context Protocol (MCP) servers that give LLM agents access to data and tools, and build supporting services and interfaces with Python, Java, React and SQL. I also provision AWS and Azure infrastructure with Terraform and configure IAM for secure service access.",
+    tags: ["AI", "MCP", "AWS", "Azure", "Terraform", "IAM", "Python", "Java", "React", "SQL"],
+  },
+  {
     id: "clarivate",
     role: "Lead Software Engineer",
     company: "Clarivate",
     team: "AI Innovation, Life Sciences & Healthcare",
-    period: "Mar 2026 - Present",
-    current: true,
+    period: "Mar 2026 - Oct 2026",
     description:
-      "Leading engineering in the AI innovation team of Clarivate's Life Sciences & Healthcare division. The stack is AI end to end: AWS and Azure provisioned with Terraform, IAM configuration, MCP servers for LLM agents, and Python, Java, React and SQL services.",
-    tags: ["AI", "MCP", "AWS", "Azure", "Terraform", "IAM", "Python", "Java", "React", "SQL"],
+      "Joined the AI Innovation team to build AI tools for life sciences and healthcare. My role continued at Insira after Clarivate sold the business to Altaris.",
+    tags: ["AI"],
   },
   {
     id: "upc",
