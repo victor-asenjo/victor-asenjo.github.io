@@ -55,7 +55,7 @@ export default function Toolkit({ onOpenApp }) {
                   <div className="out-apps">
                     {result.apps.map((a) => (
                       <button key={a.slug} className="out-app" onClick={() => onOpenApp(a.slug)}>
-                        {a.icon ? <img src={a.icon} alt="" width="40" height="40" /> : <span className="app-icon-fallback out-fallback">{a.name[0]}</span>}
+                        {a.icon ? <img src={a.icon} alt="" width="40" height="40" loading="lazy" /> : <span className="app-icon-fallback out-fallback">{a.name[0]}</span>}
                         <span>{a.name}</span>
                       </button>
                     ))}
@@ -67,7 +67,7 @@ export default function Toolkit({ onOpenApp }) {
                 <div className="out-block">
                   <p className="out-label">In production</p>
                   <a className="out-app" href={platform.site} target="_blank" rel="noreferrer">
-                    <img src={`${import.meta.env.BASE_URL}apps/fcbq/icon.webp`} alt="" width="40" height="40" />
+                    <img src={`${import.meta.env.BASE_URL}apps/fcbq/icon.webp`} alt="" width="40" height="40" loading="lazy" />
                     <span>{platform.name}</span>
                   </a>
                 </div>
@@ -79,7 +79,7 @@ export default function Toolkit({ onOpenApp }) {
                   <div className="out-apps">
                     {result.sites.map((w) => (
                       <a key={w.slug} className="out-app" href={w.url} target="_blank" rel="noreferrer">
-                        <img src={w.image} alt="" width="40" height="40" style={{ objectFit: "cover" }} />
+                        <img src={w.image} alt="" width="40" height="40" loading="lazy" style={{ objectFit: "cover" }} />
                         <span>{w.name}</span>
                       </a>
                     ))}

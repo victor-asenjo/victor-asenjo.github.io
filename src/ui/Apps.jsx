@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowUpRight } from "@phosphor-icons/react";
 import { apps, links } from "../content";
 import { Reveal, RevealText, spotlight } from "./util";
@@ -14,10 +14,10 @@ const FILTERS = [
 // Every row must add up to 6; an app missing here falls back to 2.
 const SPAN = { impostor: 3, skein: 3, sushin: 2, glutiscan: 2, altitude: 2, vela: 2, "lunar-dustup": 2, "ball-roundup": 2, alertas: 2, rarito: 2, lamp: 2 };
 
-function Icon({ app, size = 56 }) {
+function Icon({ app, near, size = 56 }) {
   if (app.icon) {
     return (
-      <motion.img layoutId={`icon-${app.slug}`} className="app-icon" src={app.icon} alt="" width={size} height={size} loading="lazy" decoding="async" style={{ width: size, height: size }} />
+      <motion.img layoutId={`icon-${app.slug}`} className="app-icon" src={near ? app.icon : undefined} alt="" width={size} height={size} decoding="async" style={{ width: size, height: size }} />
     );
   }
   return (
@@ -28,12 +28,12 @@ function Icon({ app, size = 56 }) {
 }
 
 // Apps with `fan: true` show three real screenshots fanned out on their own brand background (`fanBg`).
-function Media({ app }) {
+function Media({ app, near }) {
   if (app.fan && app.shots) {
     return (
       <div className="media media-fan" aria-hidden="true" style={app.fanBg ? { "--fan-bg": app.fanBg } : undefined}>
-        {app.shots.slice(0, 3).map((s, i) => (
-          <img key={s} src={s} alt="" loading="lazy" className={`fan fan-${i}`} />
+        {near && app.shots.slice(0, 3).map((s, i) => (
+          <img key={s} src={s} alt="" decoding="async" className={`fan fan-${i}`} />
         ))}
       </div>
     );
@@ -41,7 +41,7 @@ function Media({ app }) {
   if (app.feature) {
     return (
       <div className="media media-feature" aria-hidden="true">
-        <img src={app.feature} alt="" loading="lazy" decoding="async" />
+        {near && <img src={app.feature} alt="" decoding="async" />}
       </div>
     );
   }
@@ -49,9 +49,13 @@ function Media({ app }) {
 }
 
 function Card({ app, span, onOpen }) {
+  const ref = useRef(null);
+  // Native lazy loading can fetch the entire grid on tablets before the first scroll.
+  const near = useInView(ref, { once: true, margin: "600px 0px" });
   const hasMedia = (app.fan && app.shots) || app.feature;
   return (
     <motion.li
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -61,10 +65,10 @@ function Card({ app, span, onOpen }) {
       style={{ "--span": span }}
     >
       <button type="button" className={`app-card ${hasMedia ? "has-media" : ""} tone-${app.slug}`} onPointerMove={spotlight} onClick={() => onOpen(app.slug)}>
-        <Media app={app} />
+        <Media app={app} near={near} />
         <div className="app-body">
           <div className="app-head">
-            <Icon app={app} />
+            <Icon app={app} near={near} />
             <div className="app-badges">
               <span className="tag">{app.kind === "game" ? "Game" : "Tool"}</span>
               {app.status === "coming-soon" && <span className="tag">Coming soon</span>}
@@ -127,7 +131,7 @@ export default function Apps({ onOpenApp }) {
         <Reveal className="section-head">
           <RevealText className="h2" text="App library" />
           <p className="studio">
-            <img src="/brand/elpages-mark.svg" alt="" width="32" height="32" />
+            <img src="/brand/elpages-mark.svg" alt="" width="32" height="32" loading="lazy" />
             <span>
               I publish my apps through{" "}
               <a href={links.playStoreDev} target="_blank" rel="noreferrer">

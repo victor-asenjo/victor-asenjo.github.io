@@ -498,7 +498,7 @@ body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
   .intro-copy { animation: arrive .7s cubic-bezier(.22,1,.36,1); }
   @keyframes arrive { from { opacity: 0; transform: translateY(16px); } }
 }
-@media (aspect-ratio < 1/1), (max-width: 700px) {
+@media (orientation: portrait), (max-width: 700px) {
   .horizon picture::after {
     top: calc(60% - 6% * var(--lift, 0));
     width: min(8.4svh, 15vw);
@@ -507,7 +507,7 @@ body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
   .intro-copy h1 { font-size: min(12.5vw, 11svh); }
   .intro-copy p { font-size: clamp(16px, min(4.3vw, 2.3svh), 23px); max-width: 26em; }
 }
-@media (min-aspect-ratio: 1/1) and (min-width: 701px) and (max-height: 740px) {
+@media (orientation: landscape) and (min-width: 701px) and (max-height: 740px) {
   .horizon-inner { padding-top: 100px; }
   .intro-copy h1 { font-size: min(8vw, 82px); }
   .intro-copy p { font-size: 17px; }
@@ -721,13 +721,15 @@ body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
 
 .media {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1024 / 500;
   z-index: 0;
   overflow: hidden;
   background: var(--surface-2);
 }
 .media-feature img {
   width: 100%;
-  aspect-ratio: 1024 / 500;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -735,8 +737,6 @@ body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
   transform: scale(1.04);
 }
 .media-fan {
-  /* Same proportions as the feature banners, so cards in one row line up. */
-  aspect-ratio: 1024 / 500;
   min-height: 220px;
   background: var(--fan-bg, linear-gradient(160deg, #1a1126, #2b1233));
 }

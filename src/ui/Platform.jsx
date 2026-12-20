@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, TelegramLogo } from "@phosphor-icons/react";
 import { platform } from "../content";
 import { RevealText, Reveal, useCinematic } from "./util";
@@ -63,6 +63,7 @@ function Groups() {
 
 function Pinned() {
   const ref = useRef(null);
+  const near = useInView(ref, { once: true, margin: "600px 0px" });
   const [step, setStep] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => setStep(Math.min(STEPS.length - 1, Math.floor(v * STEPS.length))));
@@ -82,7 +83,7 @@ function Pinned() {
           </ol>
         </div>
         <div className="plat-stack">
-          {platform.shots.map((s, i) => (
+          {near && platform.shots.map((s, i) => (
             <StackCard key={s} src={s} i={i} progress={scrollYProgress} last={i === platform.shots.length - 1} />
           ))}
         </div>

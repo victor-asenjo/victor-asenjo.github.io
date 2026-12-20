@@ -65,7 +65,7 @@ export default function AppModal({ app, onClose }) {
             {app.shots && (
               <div className="shots" tabIndex={0} aria-label={`${app.name} screenshots`}>
                 {app.shots.map((s, i) => (
-                  <img key={s} src={s} alt={`${app.name} screenshot ${i + 1}`} loading="lazy" />
+                  <img key={s} src={s} alt={`${app.name} screenshot ${i + 1}`} decoding="async" />
                 ))}
               </div>
             )}

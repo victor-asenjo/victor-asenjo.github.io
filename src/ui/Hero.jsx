@@ -30,7 +30,7 @@ export default function Hero() {
       data-phase={sky?.phase} data-season={sky?.season}
       style={{ "--travel": sky?.travel, "--lift": sky?.lift }}>
       <motion.picture aria-hidden="true" style={{ y: reduced ? 0 : y }}>
-        <source media="(aspect-ratio < 1/1), (max-width: 700px)" srcSet="/horizon-portrait.webp" />
+        <source media="(orientation: portrait), (max-width: 700px)" srcSet="/horizon-portrait.webp" />
         <img src="/horizon.webp" alt="" fetchpriority="high" />
       </motion.picture>
       <div className="wrap horizon-inner">

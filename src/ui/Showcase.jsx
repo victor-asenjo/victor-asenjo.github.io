@@ -17,8 +17,8 @@ export default function Showcase({ onOpenApp }) {
         <Reveal key={app.slug}>
           <button className={`feature feature-${app.slug}`} onClick={() => onOpenApp(app.slug)}>
             <span className="feature-art">
-              <img src={app.shots[1]} alt="" loading="lazy" />
-              <img src={app.shots[0]} alt="" loading="lazy" />
+              <img src={app.shots[1]} alt="" loading="lazy" decoding="async" />
+              <img src={app.shots[0]} alt="" loading="lazy" decoding="async" />
             </span>
             <strong>{app.name} <ArrowUpRight size={24} /></strong>
             {app.tagline}
