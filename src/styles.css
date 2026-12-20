@@ -1281,8 +1281,9 @@ body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  /* Leave room for glyphs beyond the tightly tracked word without changing its layout. */
+  padding: 0 0.12em 0.14em;
+  margin: 0 -0.12em -0.14em;
 }
 .rw-in {
   display: inline-block;
