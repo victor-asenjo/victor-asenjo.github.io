@@ -375,12 +375,49 @@ kbd {
 .horizon picture img {
   width: 100%;
   height: 100%;
+  filter: var(--season-filter, none);
+}
+.horizon[data-season="spring"] { --season-filter: hue-rotate(-22deg) saturate(1.2); --twilight: #296775bb; }
+.horizon[data-season="summer"] { --season-filter: saturate(1.45) brightness(1.03); --twilight: #46417fbf; }
+.horizon[data-season="autumn"] { --season-filter: sepia(.5) saturate(1.6); --twilight: #824257bf; }
+.horizon[data-season="winter"] { --season-filter: saturate(.65) brightness(1.06); --twilight: #355783bf; }
+.horizon[data-phase="dawn"] { --sky: linear-gradient(#b696e356, #ffac7c66 52%, transparent 85%); }
+.horizon[data-phase="dusk"] { --sky: linear-gradient(#956eae80, #ff886ca6 48%, #ad477631 78%); }
+.horizon[data-phase="night"] {
+  --sky: linear-gradient(#040c21fa, #112350ef 42%, var(--twilight) 63%, #06132aab 90%);
+}
+.horizon[data-phase="night"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46%;
+  background: radial-gradient(1px 1px at 18% 17%, white, transparent),
+    radial-gradient(1.5px 1.5px at 72% 63%, #fffad8, transparent),
+    radial-gradient(1px 1px at 44% 83%, #d8ecff, transparent);
+  background-size: 131px 97px, 193px 137px, 89px 113px;
+  mask-image: linear-gradient(black 54%, transparent);
+}
+.horizon picture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--shade, linear-gradient(transparent, transparent)), var(--sky, none);
+}
+.horizon[data-phase="night"],
+body:has(.horizon[data-phase="night"]) .nav:not(.scrolled) {
+  --ink: #f8faff;
+  --bg: #0b101a;
+  --accent: var(--ink);
+  --accent-ink: var(--bg);
+  --line-strong: #ffffff52;
+  color: var(--ink);
 }
 .horizon picture::after {
   content: "";
   position: absolute;
-  left: 76.7%;
-  top: 44.4%;
+  z-index: 2;
+  left: calc(77% + 7% * var(--travel, 0));
+  top: calc(44% - 22% * var(--lift, 0));
   transform: translate(-50%, -50%);
   width: min(12.6svh, 10vw);
   aspect-ratio: 1;
@@ -388,18 +425,22 @@ kbd {
   box-shadow: 0 0 48px #fff6d980;
   border-radius: 50%;
 }
+.horizon[data-phase="night"] picture::after {
+  background: radial-gradient(circle at 38% 30%, white, #deebff 64%, #aac3ea);
+  box-shadow: 0 0 32px #dbeaff70, 0 0 100px #93bcff66;
+  scale: .78;
+  transform-origin: top left;
+}
 .horizon::after {
   content: "";
   background: linear-gradient(transparent 74%, #061222a6);
 }
-[data-theme="dark"] .horizon picture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, #081225eb 5%, #172641cc 44%, #2c28412b 80%),
+[data-theme="dark"] .horizon:not([data-phase="night"]) {
+  --shade: linear-gradient(115deg, #081225eb 5%, #172641cc 44%, #2c28412b 80%),
     linear-gradient(#101f3a91, transparent 55%, #061222b3);
 }
 .horizon-inner {
+  position: relative;
   min-height: max(660px, 100svh);
   display: flex;
   flex-direction: column;
@@ -457,13 +498,16 @@ kbd {
   .intro-copy { animation: arrive .7s cubic-bezier(.22,1,.36,1); }
   @keyframes arrive { from { opacity: 0; transform: translateY(16px); } }
 }
-@media (aspect-ratio < 1/1) {
-  .horizon picture::after { left: 76%; top: 59.7%; width: 8.4svh; }
-  .horizon-inner { padding-top: max(108px, 17svh); }
-  .intro-copy h1 { font-size: 12.5vw; }
-  .intro-copy p { font-size: clamp(16px, 4.3vw, 23px); max-width: 26em; }
+@media (aspect-ratio < 1/1), (max-width: 700px) {
+  .horizon picture::after {
+    top: calc(60% - 6% * var(--lift, 0));
+    width: min(8.4svh, 15vw);
+  }
+  .horizon-inner { padding-top: clamp(84px, 14svh, 180px); }
+  .intro-copy h1 { font-size: min(12.5vw, 11svh); }
+  .intro-copy p { font-size: clamp(16px, min(4.3vw, 2.3svh), 23px); max-width: 26em; }
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 740px) {
+@media (min-aspect-ratio: 1/1) and (min-width: 701px) and (max-height: 740px) {
   .horizon-inner { padding-top: 100px; }
   .intro-copy h1 { font-size: min(8vw, 82px); }
   .intro-copy p { font-size: 17px; }
@@ -474,6 +518,9 @@ kbd {
   .intro-actions { gap: 4px; flex-wrap: wrap; }
   .intro-actions .btn { padding: 11px 14px; font-size: 14px; gap: 7px; }
   .horizon-foot div { gap: 4px; }
+}
+@media (max-width: 360px) {
+  .intro-actions .btn { padding-inline: 10px; font-size: 13px; }
 }
 
 /* ---------- Selected work ---------- */

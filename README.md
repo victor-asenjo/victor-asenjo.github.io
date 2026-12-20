@@ -21,6 +21,8 @@ The CV is LaTeX: edit `cv/cv.tex` (style in `cv/resume.cls`). To rebuild it loca
 
 ## Scroll choreography
 
+The sky follows the Barcelona clock, not the visitor's location. `src/sky.js` estimates solar elevation for dawn, day, dusk and night. The moon follows a decorative arc. Seasonal colors change in March, June, September and December independently of the light/dark theme. Run `node --test test/sky.test.js` to check the transitions.
+
 The responsive landscape uses Motion's `useScroll` for subtle parallax. The introduction and selected projects stay in normal document flow. Reduced motion disables parallax and the platform screenshot stack, which also switches to a static layout on narrow screens.
 
 ## CI/CD

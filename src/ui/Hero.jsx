@@ -2,41 +2,43 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import { links } from "../content";
+import { barcelonaSky } from "../sky";
 
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit",
 });
 
-function Location() {
-  const [time, setTime] = useState("");
+export default function Hero() {
+  const [now, setNow] = useState(null);
   useEffect(() => {
-    const tick = () => setTime(clock.format(new Date()));
+    const tick = () => setNow(new Date());
     tick();
     const timer = setInterval(tick, 10000);
-    return () => clearInterval(timer);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
   }, []);
-  return (
-    <div className="location">
-      <img src="/portrait.webp" alt="Víctor Asenjo" width="44" height="44" />
-      Barcelona, Spain <time>{time}</time>
-    </div>
-  );
-}
-
-export default function Hero() {
+  const sky = now && barcelonaSky(now);
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   return (
-    <section id="top" className="horizon" ref={ref}>
+    <section id="top" className="horizon" ref={ref}
+      data-phase={sky?.phase} data-season={sky?.season}
+      style={{ "--travel": sky?.travel, "--lift": sky?.lift }}>
       <motion.picture aria-hidden="true" style={{ y: reduced ? 0 : y }}>
-        <source media="(aspect-ratio < 1/1)" srcSet="/horizon-portrait.webp" />
+        <source media="(aspect-ratio < 1/1), (max-width: 700px)" srcSet="/horizon-portrait.webp" />
         <img src="/horizon.webp" alt="" fetchpriority="high" />
       </motion.picture>
       <div className="wrap horizon-inner">
         <div className="intro-copy">
-          <Location />
+          <div className="location">
+            <img src="/portrait.webp" alt="Víctor Asenjo" width="44" height="44" />
+            Barcelona, Spain <time>{now && clock.format(now)}</time>
+          </div>
           <h1>Víctor Asenjo</h1>
           <p>Lead Software Engineer at Clarivate.<br />Professor at UPC. Independent app developer.</p>
           <div className="intro-actions">
