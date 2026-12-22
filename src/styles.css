@@ -375,6 +375,7 @@ kbd {
 .horizon picture img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   filter: var(--season-filter, none);
 }
 .horizon[data-season="spring"] { --season-filter: hue-rotate(-22deg) saturate(1.2); --twilight: #296775bb; }
