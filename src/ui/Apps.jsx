@@ -12,7 +12,7 @@ const FILTERS = [
 
 // Bento spans on a 6-column grid. Rows: 3+3, then three 2+2+2 rows. Only used while filter is "all".
 // Every row must add up to 6; an app missing here falls back to 2.
-const SPAN = { impostor: 3, skein: 3, sushin: 2, glutiscan: 2, altitude: 2, vela: 2, "lunar-dustup": 2, "ball-roundup": 2, alertas: 2, rarito: 2, lamp: 2 };
+const SPAN = { impostor: 3, skein: 3, sushin: 2, glutiscan: 2, altitude: 2, candil: 2, "lunar-dustup": 2, "ball-roundup": 2, alertas: 2, rarito: 2, lamp: 2 };
 
 function Icon({ app, near, size = 56 }) {
   if (app.icon) {
