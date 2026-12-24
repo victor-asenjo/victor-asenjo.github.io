@@ -1,0 +1,51 @@
+---
+import "@fontsource-variable/geist";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import "../styles/site.css";
+import Nav from "../components/Nav.astro";
+import Contact from "../components/Contact.astro";
+import { profile } from "../data/profile.js";
+
+const { title, description, schema, image = "/og.jpg", imageAlt = "Víctor Asenjo, software engineer in Barcelona", type = "website", index = true, overSky = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Before first paint, so a pinned theme never flashes.
+      try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta name="google-site-verification" content="Vh3zXxeZYJRWoXnT3LLnrnxdcPlhokTz_wxzA5Fwl3A" />
+
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav overSky={overSky} />
+    <main id="main"><slot /></main>
+    <Contact />
+  </body>
+</html>

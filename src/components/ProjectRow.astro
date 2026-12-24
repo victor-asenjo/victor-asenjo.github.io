@@ -1,0 +1,10 @@
+---
+import { Image } from "astro:assets";
+const { project: p } = Astro.props;
+---
+<li>
+  <a class="row" href={p.url}>
+    <Image class="app-icon" src={p.icon} alt="" width={56} height={56} densities={[1, 2]} loading="lazy" />
+    <span><strong>{p.name}</strong> {p.tagline}</span>
+  </a>
+</li>

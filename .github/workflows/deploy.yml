@@ -25,9 +25,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap reads each page's last change from git
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
       - run: npm ci
       - name: Build the CV from cv/cv.tex
@@ -37,8 +39,7 @@ jobs:
           working_directory: cv
       - run: cp cv/cv.pdf public/VictorAsenjoCarvajalCV.pdf
       - run: npm run build
-      - name: Keep the single-page site working on deep links
-        run: cp dist/index.html dist/404.html
+      - run: npm test
       - uses: actions/upload-artifact@v4
         with:
           name: site

@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.webp";
+import horizon from "../assets/horizon.webp";
+import horizonPortrait from "../assets/horizon-portrait.webp";
+import Down from "@phosphor-icons/core/bold/arrow-down-bold.svg";
+import Download from "@phosphor-icons/core/bold/download-simple-bold.svg";
+import { profile } from "../data/profile.js";
+---
+<section id="top" class="horizon">
+  <picture aria-hidden="true">
+    <source media="(orientation: portrait), (max-width: 700px)" srcset={horizonPortrait.src} />
+    <img src={horizon.src} width={horizon.width} height={horizon.height} alt="" fetchpriority="high" />
+  </picture>
+  <div class="wrap horizon-inner">
+    <div class="location">
+      <Image src={portrait} alt="Portrait of Víctor Asenjo" width={52} height={52} densities={[1, 2]} loading="eager" />
+      Barcelona, Spain <time></time>
+    </div>
+    <h1>{profile.name}</h1>
+    <p>{profile.roles[0]}<br />{profile.roles[1]}</p>
+    <div class="actions">
+      <a href="#work" class="btn btn-primary">See my work <Down width="17" height="17" aria-hidden="true" /></a>
+      <a href={profile.cv} class="btn btn-ghost">Read my CV <Download width="17" height="17" aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
+<script>
+  import { barcelonaSky } from "../lib/sky.js";
+  const hero = document.querySelector(".horizon") as HTMLElement;
+  const clock = hero.querySelector("time")!;
+  const format = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit" });
+  const tick = () => {
+    const now = new Date();
+    const sky = barcelonaSky(now);
+    hero.dataset.phase = sky.phase;
+    hero.dataset.season = sky.season;
+    hero.style.setProperty("--travel", String(sky.travel));
+    hero.style.setProperty("--lift", String(sky.lift));
+    clock.textContent = format.format(now);
+  };
+  tick();
+  setInterval(tick, 10000);
+  document.addEventListener("visibilitychange", tick);
+</script>

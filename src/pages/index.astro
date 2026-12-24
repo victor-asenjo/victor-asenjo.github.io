@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Panel from "../components/Panel.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import { getProjects } from "../lib/projects.js";
+import { homeSchema } from "../lib/schema.js";
+import { profile, links, experience, background } from "../data/profile.js";
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+<Base title={profile.title} description={profile.description} schema={homeSchema()} type="profile">
+  <Hero />
+
+  <section class="wrap about" aria-label="About me">
+    <p>
+      At <a href={links.insira}>Insira</a> I lead engineering for AI tools that support drug discovery. At <a href={links.course}>UPC</a> I teach
+      students to run a real software project. The rest of the time I make apps, games and web tools of my own, and I publish them as <a href={links.hub}>elPagès</a>.
+    </p>
+  </section>
+
+  <section id="work" class="wrap section">
+    <h2>Selected work</h2>
+    <div class="panels">{featured.map((p) => <Panel project={p} />)}</div>
+  </section>
+
+  <section class="wrap section more">
+    <h2>More projects</h2>
+    <ul class="rows">{rest.map((p) => <ProjectRow project={p} />)}</ul>
+    <a class="btn btn-ghost" href="/work/">Browse all {projects.length} by type or technology</a>
+  </section>
+
+  <section id="career" class="wrap section career">
+    <h2>Experience</h2>
+    <ol>
+      {experience.map((e) => (
+        <li>
+          <p class="period">{e.period}</p>
+          <div>
+            <h3>{e.role}</h3>
+            <p class="company">{e.url ? <a href={e.url}>{e.company}</a> : e.company}{e.team && <span>{e.team}</span>}</p>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+            {e.note && <p class="note">{e.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap section background" aria-label="Background">
+    {background.map((b) => (
+      <div>
+        <h2>{b.title}</h2>
+        <ul>
+          {b.items.map((i) => (
+            <li>
+              <strong>{i.url ? <a href={i.url}>{i.name}</a> : i.name}</strong>
+              <span>{i.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>
+<script>
+  // Sections of the old single-page site now live on /work/. Old links keep working.
+  const moved: Record<string, string> = {
+    "#apps": "/work/", "#all-apps": "/work/", "#toolkit": "/work/", "#web": "/work/?kind=web",
+    "#platform": "/work/fcbqbot/", "#desktop": "/work/keymew/",
+  };
+  if (moved[location.hash]) location.replace(moved[location.hash]);
+</script>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { barcelonaSky } from "../src/sky.js";
+import { barcelonaSky } from "../src/lib/sky.js";
 
 const sky = (iso) => barcelonaSky(new Date(`${iso}:00Z`));
 

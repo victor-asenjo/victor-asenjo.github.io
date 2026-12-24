@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import { getProjects, isPortrait, linksOf } from "../../lib/projects.js";
+import { projectSchema } from "../../lib/schema.js";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((p, i) => {
+    // Related work: the same kind first, then whatever comes next in the list.
+    const others = [...projects.slice(i + 1), ...projects.slice(0, i)];
+    const related = [...others.filter((o) => o.kind === p.kind), ...others.filter((o) => o.kind !== p.kind)].slice(0, 4);
+    return { params: { slug: p.slug }, props: { p, related } };
+  });
+}
+const { p, related } = Astro.props;
+const { Content } = await render(p.entry);
+const gallery = p.shots.length ? p.shots : p.cover ? [p.cover] : [];
+const actions = linksOf(p);
+const what = `${p.kindInfo.one}${p.runsOn.includes("Android") ? " for Android" : ""}`;
+---
+<Base title={`${p.name}: ${what} | Víctor Asenjo`} description={p.description} schema={projectSchema(p)} image={`/og/${p.slug}.jpg`} imageAlt={`${p.name}, by Víctor Asenjo`}>
+  <article>
+    <header class="project-head sky" style={`--tone:${p.tone}; view-transition-name: sky-${p.slug}`}>
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><a href="/work/">Work</a> <span aria-hidden="true">/</span> <a href={`/work/?kind=${p.kind}`}>{p.kindInfo.many}</a></nav>
+        <Image class="app-icon" src={p.icon} alt={`${p.name} icon`} width={88} height={88} densities={[1, 2]} loading="eager" />
+        <h1>{p.name}</h1>
+        <p>{p.tagline}</p>
+        <div class="actions">
+          {actions.map((a, i) => <a class:list={["btn", i ? "btn-ghost" : "btn-primary"]} href={a.href}>{a.label}</a>)}
+        </div>
+      </div>
+    </header>
+
+    <div class:list={["gallery", { single: gallery.length === 1 }]} tabindex="0" role="group" aria-label={`${p.name} screenshots`}>
+      {gallery.map((s, i) => (
+        <Image
+          src={s}
+          alt={p.shots.length ? `${p.name} screenshot ${i + 1} of ${p.shots.length}` : `${p.name}, main view`}
+          widths={isPortrait(s) ? [290, 540] : [480, 720, s.width]}
+          sizes={isPortrait(s) ? "290px" : gallery.length === 1 ? "(max-width: 1300px) 88vw, 1180px" : "(max-width: 850px) 85vw, 720px"}
+          loading={i < 2 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : undefined}
+        />
+      ))}
+    </div>
+
+    <div class="wrap project-body">
+      <div class="prose"><Content /></div>
+      <dl>
+        <div><dt>Runs on</dt><dd>{p.runsOn.join(", ")}</dd></div>
+        <div>
+          <dt>Built with</dt>
+          <dd><ul>{p.stack.map((s) => <li><a href={`/work/?tech=${encodeURIComponent(s)}`}>{s}</a></li>)}</ul></dd>
+        </div>
+        {p.ads && <div><dt>Good to know</dt><dd>Free, contains ads</dd></div>}
+      </dl>
+    </div>
+  </article>
+
+  <section class="wrap section more">
+    <h2>More projects</h2>
+    <ul class="rows">{related.map((r) => <ProjectRow project={r} />)}</ul>
+    <a class="btn btn-ghost" href="/work/">See all my work</a>
+  </section>
+</Base>

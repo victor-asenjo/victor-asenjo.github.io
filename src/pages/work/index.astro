@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { getProjects, isPortrait } from "../../lib/projects.js";
+import { workSchema } from "../../lib/schema.js";
+import { KINDS } from "../../data/kinds.js";
+import { links } from "../../data/profile.js";
+
+const projects = await getProjects();
+const kinds = Object.entries(KINDS)
+  .map(([id, k]) => ({ id, label: k.many, count: projects.filter((p) => p.kind === id).length }))
+  .filter((k) => k.count);
+const tech = [...new Set(projects.flatMap((p) => p.stack))].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
+const description = `${projects.length} projects by Víctor Asenjo: Android apps and games in Flutter, open-data web tools for Spain, a Telegram platform and a desktop app in Rust.`;
+---
+<Base title="Work: apps, games and web tools | Víctor Asenjo" description={description} schema={workSchema(projects, description)} overSky={false}>
+  <section class="wrap index farm-world">
+    <div class="section-head">
+      <h1>Work</h1>
+      <p>
+        I design, build and publish all of this myself. The apps go out through <a href={links.play}>elPagès</a>, my independent studio in Barcelona: everyday
+        tools, and games that make a whole table <button type="button" class="laugh">laugh</button>.
+      </p>
+    </div>
+    <form class="filters" hidden>
+      <fieldset>
+        <legend class="sr">Type of project</legend>
+        <label><input type="radio" name="kind" value="" checked /> All</label>
+        {kinds.map((k) => <label><input type="radio" name="kind" value={k.id} /> {k.label}</label>)}
+      </fieldset>
+      <label class="tech">
+        Built with
+        <select name="tech">
+          <option value="">anything</option>
+          {tech.map((t) => <option>{t}</option>)}
+        </select>
+      </label>
+      <p role="status"></p>
+    </form>
+    <ul class="cards">
+      {projects.map((p, i) => (
+        <li data-kind={p.kind} data-tech={p.stack.join("|")}>
+          <a href={p.url}>
+            <span class:list={["art", { sky: !p.cover }]} style={`--tone:${p.tone}`}>
+              {p.cover ? (
+                <Image src={p.cover} alt="" widths={[400, 600, 800]} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 380px" loading={i < 3 ? "eager" : "lazy"} />
+              ) : isPortrait(p.shots[0]) ? (
+                <span class="phones">{p.shots.slice(0, 3).map((s) => <Image src={s} alt="" width={150} densities={[1, 2]} loading="lazy" />)}</span>
+              ) : (
+                <Image src={p.shots[0]} alt="" widths={[400, 600, 800]} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 380px" loading="lazy" />
+              )}
+            </span>
+            <Image class="app-icon" src={p.icon} alt="" width={44} height={44} densities={[1, 2]} loading="lazy" />
+            <h2>{p.name}</h2>
+            <p>{p.tagline}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector(".filters") as HTMLFormElement;
+  const cards = [...document.querySelectorAll<HTMLLIElement>(".cards > li")];
+  const status = form.querySelector("[role=status]")!;
+  const read = () => Object.fromEntries(new FormData(form)) as { kind: string; tech: string };
+
+  const show = () => {
+    const { kind, tech } = read();
+    let n = 0;
+    for (const card of cards) {
+      const on = (!kind || card.dataset.kind === kind) && (!tech || card.dataset.tech!.split("|").includes(tech));
+      card.hidden = !on;
+      if (on) n++;
+    }
+    status.textContent = n ? `${n} ${n === 1 ? "project" : "projects"}` : "Nothing matches both filters. Choose All, or another technology.";
+  };
+
+  // The filters live in the address, so a filtered list can be shared: /work/?kind=game&tech=Flutter
+  const url = new URLSearchParams(location.search);
+  const radio = form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(url.get("kind") ?? "")}"]`);
+  if (radio) radio.checked = true;
+  const select = form.elements.namedItem("tech") as HTMLSelectElement;
+  if ([...select.options].some((o) => o.value === url.get("tech"))) select.value = url.get("tech")!;
+  form.hidden = false;
+  show();
+
+  form.addEventListener("change", () => {
+    const next = new URLSearchParams(Object.entries(read()).filter(([, v]) => v));
+    history.replaceState(null, "", next.size ? `?${next}` : location.pathname);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(show).ready.catch(() => {}); // a quick second click skips the first animation
+    else show();
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+
+  // The goose, the chick and the rubber duck from my apps. Their code loads once the page is idle.
+  const world = document.querySelector(".farm-world") as HTMLElement;
+  const farm = () => import("../../scripts/farm/farm.js");
+  document.querySelector(".laugh")!.addEventListener("click", () => farm().then((m) => m.parade()));
+  const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
+  addEventListener("load", () => idle(() => farm().then((m) => m.startFarm(world))));
+</script>

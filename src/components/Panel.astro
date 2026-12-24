@@ -1,0 +1,21 @@
+---
+// A selected project: its own sky, the same mountains, and its real screens rising from behind them.
+import { Image } from "astro:assets";
+import { isPortrait } from "../lib/projects.js";
+const { project: p } = Astro.props;
+const phones = p.shots.length > 1 && isPortrait(p.shots[0]);
+const wide = phones ? null : p.cover && p.kind !== "game" ? p.cover : (p.shots[0] ?? p.cover);
+---
+<a class="panel sky" href={p.url} style={`--tone:${p.tone}; view-transition-name: sky-${p.slug}`}>
+  <h3>{p.name}</h3>
+  <p>{p.tagline}</p>
+  {phones ? (
+    <span class="phones">
+      {[p.shots[1], p.shots[0]].map((s) => <Image src={s} alt="" width={270} densities={[1, 2]} loading="lazy" />)}
+    </span>
+  ) : (
+    <span class:list={["wide", { strip: wide.width / wide.height > 3 }]}>
+      <Image src={wide} alt="" widths={[480, 720, 960]} sizes="(max-width: 800px) 90vw, 640px" loading="lazy" />
+    </span>
+  )}
+</a>

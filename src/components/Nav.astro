@@ -1,0 +1,51 @@
+---
+import Sun from "@phosphor-icons/core/bold/sun-bold.svg";
+import Moon from "@phosphor-icons/core/bold/moon-bold.svg";
+const { overSky } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class:list={["nav", { "over-sky": overSky }]}>
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Víctor Asenjo, home">
+      <svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor" aria-hidden="true">
+        <path d="M0 3h7l7 17L21 3h7L17 29h-6zM20 29 31 3h6l11 26h-7l-7-17-7 17z"></path>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="/work/" aria-current={path === "/work/" ? "page" : path.startsWith("/work/") ? "true" : undefined}>Work</a>
+      <a href="/#career">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden>
+      <span class="to-dark"><Moon width="19" height="19" aria-hidden="true" /><span class="sr">Switch to dark theme</span></span>
+      <span class="to-light"><Sun width="19" height="19" aria-hidden="true" /><span class="sr">Switch to light theme</span></span>
+    </button>
+  </div>
+</header>
+<script>
+  const KEY = "color-scheme";
+  const meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement;
+  const button = document.querySelector(".theme") as HTMLButtonElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const apply = (value: string | null) => (meta.content = value ?? "light dark");
+
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const now = meta.content === "light dark" ? (system.matches ? "dark" : "light") : meta.content;
+    const next = now === "dark" ? "light" : "dark";
+    // Going back to what the system uses removes the override instead of pinning it.
+    const stored = next === (system.matches ? "dark" : "light") ? null : next;
+    apply(stored);
+    try {
+      stored ? localStorage.setItem(KEY, stored) : localStorage.removeItem(KEY);
+    } catch {
+      /* storage can be blocked; the choice just won't persist */
+    }
+  });
+  addEventListener("storage", (e) => e.key === KEY && apply(e.newValue));
+
+  const nav = document.querySelector(".nav")!;
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
