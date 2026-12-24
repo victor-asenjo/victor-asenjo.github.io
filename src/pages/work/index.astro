@@ -22,7 +22,7 @@ const description = `${projects.length} projects by Víctor Asenjo: Android apps
         tools, and games that make a whole table <button type="button" class="laugh">laugh</button>.
       </p>
     </div>
-    <form class="filters" hidden>
+    <form class="filters">
       <fieldset>
         <legend class="sr">Type of project</legend>
         <label><input type="radio" name="kind" value="" checked /> All</label>
@@ -35,7 +35,7 @@ const description = `${projects.length} projects by Víctor Asenjo: Android apps
           {tech.map((t) => <option>{t}</option>)}
         </select>
       </label>
-      <p role="status"></p>
+      <p role="status">{projects.length} projects</p>
     </form>
     <ul class="cards">
       {projects.map((p, i) => (
@@ -82,7 +82,6 @@ const description = `${projects.length} projects by Víctor Asenjo: Android apps
   if (radio) radio.checked = true;
   const select = form.elements.namedItem("tech") as HTMLSelectElement;
   if ([...select.options].some((o) => o.value === url.get("tech"))) select.value = url.get("tech")!;
-  form.hidden = false;
   show();
 
   form.addEventListener("change", () => {

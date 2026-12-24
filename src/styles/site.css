@@ -79,7 +79,10 @@ p { text-wrap: pretty; }
   :root:not(:has(> head > meta[content="light"])) .theme .to-dark { display: none; }
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme { .to-light { display: block; } .to-dark { display: none; } }
-body:has(.project-head, .horizon[data-phase="night"]) .nav.over-sky:not(.scrolled) { color-scheme: dark; color: var(--ink); }
+body:has(.project-head, .horizon[data-phase="night"]) .nav.over-sky:not(.scrolled) {
+  color-scheme: dark; color: var(--ink);
+  background-image: linear-gradient(color-mix(in srgb, var(--night) 60%, transparent), transparent);
+}
 
 /* A sky in the project's colour. The ridges are the hero's own image, in greys, multiplied onto the tone. */
 .sky {

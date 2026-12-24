@@ -73,3 +73,10 @@ test("no internal link, image or anchor is broken", () => {
 test("files other services depend on are still served", () => {
   for (const file of ["app-ads.txt", "sitemap.xml", "VictorAsenjoCarvajalCV.pdf", "og.jpg", "favicon.png"]) assert.ok(existsSync(`dist/${file}`), file);
 });
+
+test("controls that need JavaScript hold their place from the first paint", () => {
+  for (const { path, html } of pages) {
+    for (const tag of html.match(/<(?:form|button)\b[^>]*class="(?:filters|theme)"[^>]*>/g) ?? []) assert.doesNotMatch(tag, /\shidden/, path);
+    assert.match(html, /<noscript><style>[^<]*\.filters/, path);
+  }
+});

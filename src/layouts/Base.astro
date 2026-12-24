@@ -39,6 +39,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
+    {/* These need JavaScript. They keep their place from the first paint, so nothing moves when it loads. */}
+    <noscript><style is:inline>.theme, .filters { display: none !important; }</style></noscript>
     <link rel="sitemap" href="/sitemap-index.xml" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />}
   </head>
